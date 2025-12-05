@@ -88,9 +88,9 @@ resource "aws_lb_listener_rule" "backend" {
     target_group_arn = aws_lb_target_group.backend.arn
   }
 
-  condition {
-    path_pattern {
-      values = ["/api/*"]
-    }
+condition {
+  path_pattern {
+    values = ["/api*"]
   }
+}
 } 

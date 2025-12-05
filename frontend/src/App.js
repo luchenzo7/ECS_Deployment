@@ -10,13 +10,14 @@ function App() {
     const getId = async () => {
       try {
         const resp = await fetch(API_URL);
-        setSuccessMessage((await resp.json()).id);
+        const json = await resp.json();
+        setSuccessMessage(json.id);
       } catch (e) {
         setFailureMessage(e.message);
       }
     };
     getId();
-  }, []);
+  }, []); // run once on load
 
   return (
     <div className="App">
