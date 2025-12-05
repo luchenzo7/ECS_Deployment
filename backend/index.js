@@ -16,8 +16,8 @@ app.use((req, res, next) => {
   res.setHeader("Access-Control-Allow-Headers", "*");
   next();
 });
-app.get(/.*/, (req, res) => {
-  console.log(`${new Date().toISOString()} GET`);
+app.get("/api", (req, res) => {
+  console.log(`${new Date().toISOString()} GET /api`);
   res.json({ message: `SUCCESS ${ID}` });
 });
 
