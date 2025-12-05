@@ -8,7 +8,6 @@ const PORT = 8080;
 const app = express();
 app.use(express.json());
 
-// CORS middleware
 app.use((req, res, next) => {
   res.setHeader("Access-Control-Allow-Origin", CORS_ORIGIN);
   res.setHeader("Access-Control-Allow-Methods", "GET");
@@ -16,11 +15,9 @@ app.use((req, res, next) => {
   next();
 });
 
-// *** API endpoint on /api ***
-app.get("/api", (req, res) => {
-  console.log(`${new Date().toISOString()} GET /api`);
-  // you can send { id: ID } or { message: `SUCCESS ${ID}` }
-  // I'll keep the original bootcamp shape:
+// original style: respond with JSON everywhere
+app.get(/.*/, (req, res) => {
+  console.log(`${new Date().toISOString()} GET`);
   res.json({ id: ID });
 });
 
