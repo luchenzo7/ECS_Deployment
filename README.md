@@ -131,6 +131,9 @@ Open http://localhost:3000 and you should see:
 SUCCESS <guid>
 ```
 
+> Note: If you’re using Node 20+, set
+> export NODE_OPTIONS=--openssl-legacy-provider (or PowerShell equivalent) before npm start, or use Node 18 with nvm.
+
 ## Infrastructure Deployment with Terraform
 
 All infrastructure is defined under the terraform/ directory.
